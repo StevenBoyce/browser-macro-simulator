@@ -1,36 +1,144 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MOBA Macro Simulator MVP
 
-## Getting Started
+## Overview
 
-First, run the development server:
+This project is a turn-based, browser-based simulation of macro-level MOBA strategy. It focuses on decision-making around drafting, wave management, ganking, and objective control—abstracting away most micro gameplay mechanics. You take the role of a coach/strategist, issuing macro-level commands to your AI-controlled team based on team comp, wave state, and the game state.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+The MVP aims to simulate the feel of coaching a team through macro strategy while keeping gameplay lightweight and fun.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mission
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Simulate MOBA-style macro decisions and strategies, with light esports org/player management systems. This MVP focuses only on the macro gameplay portion. Recruitment, training, seasons, and abilities will be implemented later.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Tech Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework:** Next.js with React
+- **Language:** TypeScript
+- **State Management:** Redux (RTK)
+- **Persistence:** LocalStorage (no backend/database)
+- **IDE:** Cursor
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Game Loop (MVP)
 
-## Deploy on Vercel
+1. **Team Selection:**
+   - Choose from pre-constructed teams with clear identities (e.g., teamfight, splitpush, scaling).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+2. **Draft Phase:**
+   - Ban and pick champions strategically.
+   - Players receive bonuses for comfort picks and synergy.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+3. **Pre-Game Strategy:**
+   - Set aggression sliders and macro preferences:
+     - Objective Priority
+     - Lane Aggression
+     - Main Character Focus
+
+4. **Turn-Based Simulation:**
+   - Each turn represents a phase in a MOBA.
+   - Players act based on assigned strategy, lane state, and RNG-driven performance rolls.
+
+5. **Wave State & Objectives:**
+   - Champions push/freeze waves or farm depending on coach strategy and lane results.
+   - Objectives spawn periodically; decisions around contesting vs. conceding affect tempo and snowballing.
+
+6. **Victory:**
+   - Game ends when one base is destroyed.
+
+---
+
+## Core Mechanics & Simplifications
+
+### Champion Attributes
+- Health, Damage, Resistances
+- Crowd Control, Mobility, Skillshot Difficulty
+- Archetypes: Engage, Disengage, Poke, etc.
+- Composition Tags: Splitpusher, Duelist, etc.
+
+### Player Attributes
+- Champion Mastery
+- Role and Archetype Proficiency
+- Aggression, Last Hitting, Positioning, etc.
+- Traits (e.g., Clutch, Split Pusher, Teamfighter)
+
+### Simulation Structure
+- Each turn has **5 sub-rounds**
+- Actions per sub-round:
+  - Crowd Control rolls
+  - Auto attack damage
+  - Skillshot damage
+  - Movement / Positioning update
+  - Farming
+
+### Wave State Effects
+- Freezes, Pushes, Crashes = different macro bonuses
+- Pushed wave → better objective tempo
+- Frozen wave → safer farming, easier gank setup
+
+---
+
+## UI Goals
+
+- Visualize:
+  - Lane states (e.g., push/freeze) via icons or animations
+  - Player instructions and results per turn
+  - Objective spawns and rotations
+
+- User Decisions:
+  - Adjust strategy per lane/player each turn
+  - Respond to world events/objectives
+  - Choose macro plays (e.g., dive, invade, rotate)
+
+---
+
+## Not in MVP
+
+- Items
+- Cooldowns
+- Abilities (outside of base stats/passives)
+- Seasons, scouting, recruiting
+- Backend infrastructure or networking
+
+---
+
+## Design Philosophy
+
+> “Keep it simple, stupid.”
+
+- Focus on macro decisions and visible outcomes.
+- Accept abstraction: represent ganks, dives, waves, and objectives in ways that are intuitive and meaningful, not mathematically exhaustive.
+- Leave space for future polish, but don’t over-engineer early on.
+
+---
+
+## Development Priorities
+
+- [ ] Champion + Player system setup
+- [ ] Draft phase UI and logic
+- [ ] Lane simulation logic (lane state, farming, trading, ganking)
+- [ ] Objective and tower damage logic
+- [ ] Match summary/feedback
+- [ ] Visual cues for macro state (e.g., wave arrows, lane indicators)
+
+---
+
+## Future Considerations (Post-MVP)
+
+- Abilities and cooldowns
+- Items and builds
+- Player recruiting/training
+- Seasons and performance tracking
+- Networked multiplayer or shared drafts
+- Backend for persistence
+
+---
+
+## License
+
+This project is currently private and under active development by the original creator. Licensing TBD.
+
+
+
