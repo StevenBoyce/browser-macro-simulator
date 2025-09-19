@@ -1,0 +1,33 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 700px;
+}
+
+.tabHeader {
+  display: flex;
+  justify-content: space-around;
+}
+
+.tab {
+  color: blue;
+  cursor: pointer;
+  &.selected {
+    border-bottom: 2px solid black;
+  }
+}
+
+.section {
+  flex: 1;
+}
+
+.info {
+}
+
+.log {
+}
+
+.thumbnails {
+  display: flex;
+  margin: 10px 0;
+}

@@ -1,26 +1,87 @@
-@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  height: 100vh;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  height: 100vh;
+  background: white;
+  color: black;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Map overlay styles */
+.fill {
+  fill: lightyellow;
+}
+
+.hover {
+  cursor: pointer;
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    fill: transparent;
+  }
+  50% {
+    fill: yellow;
+  }
+}
+
+.flash {
+  animation: flash 1s infinite;
+}
+
+/* Game-specific styles */
+.game-container {
+  background: #f5f5f5;
+  border: 2px solid #333;
+  border-radius: 8px;
+  padding: 16px;
+  margin: 8px;
+}
+
+.game-section {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 8px 0;
+}
+
+.player-thumbnail {
+  background: #e0e0e0;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px;
+  margin: 4px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.event-log {
+  background: #f8f8f8;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.event-log-entry {
+  padding: 4px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
 }

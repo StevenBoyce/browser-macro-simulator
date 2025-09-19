@@ -1,4 +1,8 @@
-# MOBA Macro Simulator MVP
+ # MOBA Macro Simulator MVP
+
+## Cursor Architecture Instructions
+
+Follow the principles of DRY and consider global standardizations for styles and other functionality so that this project remains readable and maintainable.
 
 ## Overview
 
@@ -65,13 +69,13 @@ Simulate MOBA-style macro decisions and strategies, with light esports org/playe
 - Traits (e.g., Clutch, Split Pusher, Teamfighter)
 
 ### Simulation Structure
-- Each turn has **5 sub-rounds**
+- Each turn has **2 rounds**
 - Actions per sub-round:
-  - Crowd Control rolls
-  - Auto attack damage
-  - Skillshot damage
+  - "Attack Move"
   - Movement / Positioning update
   - Farming
+  - Champions have two abilities. They each have one use per turn. These abilities could be cc, damage, healing, shielding, etc.
+  - Champion abilities can be point-and-click, or skillshots
 
 ### Wave State Effects
 - Freezes, Pushes, Crashes = different macro bonuses
@@ -101,6 +105,7 @@ Simulate MOBA-style macro decisions and strategies, with light esports org/playe
 - Abilities (outside of base stats/passives)
 - Seasons, scouting, recruiting
 - Backend infrastructure or networking
+- Teamfight hex grid ui
 
 ---
 

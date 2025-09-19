@@ -1,8 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit';
+import gameReducer from './features/game/slice';
+import unitReducer from './features/unit/slice';
 
 export const store = configureStore({
   reducer: {
-    // Reducers will be added here as we develop features
+    game: gameReducer,
+    unit: unitReducer,
   },
 });
 
